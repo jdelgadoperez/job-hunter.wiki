@@ -1,1 +1,17 @@
-Welcome to the job-hunter wiki!
+# job-hunter — User Guide
+
+job-hunter finds open roles for you. It reads a public directory of hiring companies (plus any you
+add yourself), compares each open role to your resume, and gives you a ranked list of the best
+matches — all on your own computer. Nothing about you is uploaded anywhere (see [privacy](FAQ#privacy)).
+
+## Where do I start?
+
+- **New here?** → [[Getting Started|Getting-Started]] — install it, add your resume, run your first search.
+- **Confused by your results?** → [[Understanding Your Matches|Understanding-Your-Matches]] — what the scores mean, and why your list might be empty or short.
+- **Using the dashboard?** → [[Using the Dashboard|Using-the-Dashboard]] — a tour of each screen.
+- **Quick question?** → [[FAQ]] — costs, privacy, where your data lives, and fixes for common problems.
+
+---
+
+*Looking for technical detail? See the [re-scan behavior reference](https://github.com/jdelgadoperez/job-hunter/blob/main/docs/re-scan-behavior.md) and the
+[project README](https://github.com/jdelgadoperez/job-hunter/blob/main/README.md).*
