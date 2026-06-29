@@ -2,7 +2,9 @@
 
 job-hunter finds open roles for you. It reads a public directory of hiring companies (plus any you
 add yourself), compares each open role to your resume, and gives you a ranked list of the best
-matches — all on your own computer. Nothing about you is uploaded anywhere (see [privacy](FAQ#privacy)).
+matches — all on your own computer. The first step (`scan`) is **free**; an optional second step
+(`score`) can deep-score the best matches with Claude. Nothing about you is uploaded anywhere unless
+you opt into Claude scoring (see [privacy](FAQ#privacy)).
 
 ## Where do I start?
 

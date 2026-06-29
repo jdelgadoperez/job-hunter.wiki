@@ -6,7 +6,10 @@ Every open role you scan gets a **score from 0 to 100** — how well it fits you
 
 - the **skills you share** with the role,
 - the **skills the role wants that your resume doesn't show**, and
-- (with Claude scoring) a **short rationale** explaining the fit.
+- (once you've run the [`score`](FAQ#scoring) step) a **short rationale** from Claude explaining the fit.
+
+A plain `scan` scores every role with the free offline scorer. The Claude rationale only appears
+after you run `npm run cli -- score` — see the [FAQ](FAQ#scoring).
 
 The list is sorted best-first. By default, `list` shows roles scoring **50 or higher**.
 
@@ -24,8 +27,9 @@ A few common reasons, and the fix for each:
   ```bash
   npm run cli -- list --min-score 0
   ```
-- **You're on the free offline scorer.** Without an Anthropic API key, scoring is keyword-based and
-  tends to score lower and shallower. Add a key for semantic scoring — see the [FAQ](FAQ#scoring).
+- **You haven't deep-scored with Claude.** A plain `scan` uses the free keyword scorer, which tends
+  to score lower and shallower. Run the [`score`](FAQ#scoring) step (needs an Anthropic API key) for
+  semantic scoring with rationales.
 - **Your skill profile is thin.** If the resume parser missed skills, fewer roles match. Add the
   missing ones in the dashboard's [Skills tab](Using-the-Dashboard#skills).
 - **It was a quiet scan.** Companies that failed to load are skipped (with warnings). Re-running the

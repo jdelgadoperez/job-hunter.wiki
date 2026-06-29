@@ -2,11 +2,30 @@
 
 ## Scoring
 
+**A search has two steps: `scan` (free) and `score` (optional, uses Claude).**
+`npm run cli -- scan` discovers open roles and ranks them with a **free offline scorer** — it never
+calls Claude and costs nothing. `npm run cli -- score` is a separate, opt-in step that spends your
+Anthropic budget to deep-score the best of those matches with Claude (and add a rationale). If you
+never run `score`, you stay entirely on the free scorer.
+
 **What's the difference between Claude scoring and the free scorer?**
-With an Anthropic API key, Claude reads each role and your profile and scores the fit semantically,
-with a short rationale. Without a key, a free offline keyword scorer is used — faster and private,
-but shallower. If a Claude call ever fails, the tool falls back to the free scorer automatically and
-notes it; a search never crashes over scoring.
+The free offline scorer is keyword-based — fast, private, but shallow. Claude (run via `score`)
+reads each role and your profile and scores the fit semantically, with a short rationale. If a
+Claude call ever fails, `score` falls back to the free scorer automatically and notes it; scoring
+never crashes a search.
+
+**How do I run Claude scoring?**
+After a `scan`, run:
+
+```bash
+npm run cli -- score --dry-run     # preview the plan + estimated cost, no spend
+npm run cli -- score --limit 50    # deep-score the best postings from the last scan
+```
+
+`score` ranks postings by their free heuristic score, batch-triages titles, then deep-scores the
+survivors (bounded by `--min-heuristic` and `--limit`), skips postings it already scored (unless
+`--rescore`), and aborts cleanly if it hits your provider usage limit. **LLM scoring is CLI-only
+today** — the dashboard shows heuristic scores until you run `score`.
 
 **How do I add or change my API key / model?**
 Re-run `npm run setup`, or set these in your local settings:
@@ -14,14 +33,16 @@ Re-run `npm run setup`, or set these in your local settings:
 | Setting | Meaning | Default |
 |---|---|---|
 | `anthropicApiKey` | Anthropic API key for LLM scoring | unset → heuristic scoring |
-| `scorerModel` | Model used for scoring | `claude-sonnet-4-6` |
+| `scorerModel` | Model used for `score` | `claude-sonnet-4-6` |
 | `scorerProvider` | LLM provider | `anthropic` |
 
 The `ANTHROPIC_API_KEY` environment variable is honored as a fallback if the setting isn't stored.
 
 **Does re-running a search cost me again?**
-Yes, if you use Claude scoring — every search re-scores all currently-open roles, so it re-uses the
-API each time. The free scorer costs nothing. (More detail in the
+`scan` is always free. `score` costs only when you run it: it spends Anthropic budget on the
+postings it deep-scores, and skips ones it already scored unless you pass `--rescore` — so a routine
+re-`score` after a fresh scan only pays for genuinely new roles. Use `score --dry-run` to see the
+cost before spending. (More detail in the
 [re-scan reference](https://github.com/jdelgadoperez/job-hunter/blob/main/docs/re-scan-behavior.md).)
 
 ## Your results
@@ -45,8 +66,10 @@ npm run cli -- track list
 npm run cli -- track remove https://boards.greenhouse.io/acme
 ```
 
-Use the company's careers-page URL. Greenhouse, Lever, and Ashby pages are read quickly through
-their public feeds; any other careers page is opened in a browser and read for its job listings.
+Use the company's careers-page URL. Roles on a known applicant-tracking system (Greenhouse, Lever,
+Ashby, Workday, Rippling, Recruitee, SmartRecruiters, BambooHR, UKG, Breezy, and Workable) are read
+quickly through their public feeds; any other careers page is opened in a browser and read for its
+job listings.
 
 ## Privacy
 

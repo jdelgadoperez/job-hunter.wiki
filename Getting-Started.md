@@ -50,10 +50,25 @@ npm run cli -- scan
 
 <!-- SCREENSHOT: a scan running in the terminal -->
 
-This reads the company directory, fetches each company's open roles, and scores them against your
-resume. A company that fails to load is skipped with a warning — the search still finishes.
+This reads the company directory, fetches each company's open roles, and ranks them against your
+resume with the **free offline scorer**. It costs nothing and needs no API key. A company that fails
+to load is skipped with a warning — the search still finishes.
 
-## 4. See your matches
+## 4. (Optional) Deep-score the best matches with Claude
+
+If you added an Anthropic API key, you can have Claude re-score the strongest matches and write a
+short rationale for each. This is a separate, opt-in step — it's the only part that spends API
+budget:
+
+```bash
+npm run cli -- score --dry-run     # preview the plan and estimated cost (no spend)
+npm run cli -- score --limit 50    # deep-score the best postings from your last scan
+```
+
+Skip this and you stay on the free scorer. See the [FAQ](FAQ#scoring) for how `score` works and what
+it costs.
+
+## 5. See your matches
 
 The quickest way is the dashboard:
 
