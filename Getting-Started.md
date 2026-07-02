@@ -42,49 +42,45 @@ Setup also asks whether to add an Anthropic API key. With a key, your matches ar
 for a much better fit; without one, a free offline scorer is used. You can add a key later — see the
 [FAQ](FAQ#scoring).
 
-## 3. Run your first search
+## 3. Open the dashboard
 
-```bash
-npm run cli -- scan
-```
-
-<!-- SCREENSHOT: a scan running in the terminal -->
-
-This reads the company directory, fetches each company's open roles, and ranks them against your
-resume with the **free offline scorer**. It costs nothing and needs no API key. A company that fails
-to load is skipped with a warning — the search still finishes.
-
-## 4. (Optional) Deep-score the best matches with Claude
-
-If you added an Anthropic API key, you can have Claude re-score the strongest matches and write a
-short rationale for each. This is a separate, opt-in step — it's the only part that spends API
-budget:
-
-```bash
-npm run cli -- score --dry-run     # preview the plan and estimated cost (no spend)
-npm run cli -- score --limit 50    # deep-score the best postings from your last scan
-```
-
-Skip this and you stay on the free scorer. See the [FAQ](FAQ#scoring) for how `score` works and what
-it costs.
-
-## 5. See your matches
-
-The quickest way is the dashboard:
+The dashboard is the main way to use job-hunter — you'll run your search, deep-score, and browse
+results all from there. Start it with:
 
 ```bash
 npm run cli -- serve
 ```
 
-<!-- SCREENSHOT: the dashboard Matches tab with results -->
+<!-- SCREENSHOT: the dashboard Overview tab -->
 
-Open the address it prints (usually <http://localhost:4317>). Or list them right in the terminal:
+Open the address it prints (usually <http://localhost:4317>). Prefer the terminal? Every step below
+has a CLI equivalent, noted as you go.
 
-```bash
-npm run cli -- list
-```
+## 4. Run your first search
 
-The list defaults to matches scoring 50 or higher, highest score first.
+On the **Overview** tab, click **Scan now**. It reads the company directory, fetches each company's
+open roles, and ranks them against your resume with the **free offline scorer** — costing nothing and
+needing no API key. You'll see a live progress bar as it works; a company that fails to load is
+skipped with a warning, and the search still finishes.
+
+*(CLI equivalent: `npm run cli -- scan`.)*
+
+## 5. (Optional) Deep-score the best matches with Claude
+
+If you added an Anthropic API key, the **3 · Deep-score with Claude** panel on the Overview tab has
+Claude score the strongest matches and write a short rationale for each — the only step that spends
+API budget. Click **Preview** to see the estimated cost first, then **Deep-score**. Skip it and you
+stay on the free scorer.
+
+*(CLI equivalent: `npm run cli -- score --dry-run` to preview, then `npm run cli -- score --limit 50`.)*
+See the [FAQ](FAQ#scoring) for how scoring works and what it costs.
+
+## 6. See your matches
+
+Open the **Matches** tab — your ranked roles, best-first, defaulting to matches scoring 50 or higher.
+Filter, save, or dismiss them as you go.
+
+*(CLI equivalent: `npm run cli -- list`.)*
 
 ## What's next
 
