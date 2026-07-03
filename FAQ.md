@@ -41,6 +41,7 @@ Re-run `npm run setup`, or set these in your local settings:
 | `anthropicApiKey` | Anthropic API key for LLM scoring | unset → heuristic scoring |
 | `scorerModel` | Model used for deep-scoring | `claude-sonnet-5` |
 | `scorerProvider` | LLM provider | `anthropic` |
+| `scanFreshnessHours` | Hours a company stays fresh before a normal scan re-visits it (`0` = always rescan) | `24` |
 
 The `ANTHROPIC_API_KEY` environment variable is honored as a fallback if the setting isn't stored.
 
@@ -50,6 +51,14 @@ postings it scores, and skips ones it already scored unless you choose to re-sco
 re-score after a fresh scan only pays for genuinely new roles. Use **Preview** in the dashboard (or
 `score --dry-run` on the CLI) to see the cost before spending. (More detail in the
 [re-scan reference](https://github.com/jdelgadoperez/job-hunter/blob/main/docs/re-scan-behavior.md).)
+
+**Does every scan re-check every company?**
+No. By default a scan is *incremental* — it skips directory companies checked within the freshness
+window (24 hours by default) and re-visits only the rest, so routine scans stay fast. Companies you
+track yourself are always checked. To force a full re-visit, tick **Rescan all** on the Overview scan
+panel, run `scan --all`, or set **Scan freshness (hours)** to `0` in Settings. (Skipping a fresh
+company never expires its roles — only a full scan reconciles the directory and ages out closed
+roles.)
 
 ## Your results
 

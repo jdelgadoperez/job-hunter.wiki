@@ -63,7 +63,11 @@ open roles, and ranks them against your resume with the **free offline scorer** 
 needing no API key. You'll see a live progress bar as it works; a company that fails to load is
 skipped with a warning, and the search still finishes.
 
-*(CLI equivalent: `npm run cli -- scan`.)*
+Later scans are **incremental** — they skip companies checked within the last day (the freshness
+window) so re-running stays fast. To re-visit everything, tick **Rescan all** beside **Scan now**.
+
+*(CLI equivalent: `npm run cli -- scan`; `scan --all` forces a full re-visit, `scan --freshness-hours N`
+changes the window.)*
 
 ## 5. (Optional) Deep-score the best matches with Claude
 

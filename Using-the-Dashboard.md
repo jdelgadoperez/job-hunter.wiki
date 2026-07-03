@@ -15,10 +15,13 @@ you to run `./update.sh`.
 Your at-a-glance home. From here you can:
 
 - **Upload your resume** — drop in a `.pdf`/`.docx`/`.md`/`.txt` file to (re)build your skill profile.
-- **Run a scan** — the **Scan now** button kicks off a search. It runs as a **background job** with
-  live status (a progress bar, an elapsed-seconds counter, and a rolling log of the companies being
-  visited), so you can switch tabs or close the page and it keeps going. When it finishes you'll see
-  the result plus any warning count.
+- **Run a scan** — the **Scan now** button kicks off a search. By default it's **incremental** — it
+  skips companies checked recently (within the freshness window) and re-visits only the rest, so
+  routine scans stay quick; companies you track yourself are always checked. Tick **Rescan all** beside
+  the button to re-visit every company now. It runs as a **background job** with live status (a
+  progress bar, an elapsed-seconds counter, and a rolling log of the companies being visited), so you
+  can switch tabs or close the page and it keeps going. When it finishes you'll see the result plus any
+  warning count.
 - **Deep-score with Claude** — the **3 · Deep-score with Claude** panel scores the best matches with
   Claude for sharper relevance (it reads the full job description against your resume). Click
   **Preview** first to see the estimated cost, then **Deep-score** to run it — with the same live
@@ -74,7 +77,9 @@ feeds. Add one by its careers-page URL, or remove one you're no longer intereste
 <!-- SCREENSHOT: the Settings tab -->
 
 Your scoring setup — your **Anthropic API key** and **scorer model** (defaults to `claude-sonnet-5`;
-leave the model blank to use the default). Optionally a
+leave the model blank to use the default). **Scan freshness (hours)** sets how long a company stays
+"fresh" before a normal scan re-visits it (default 24); set it to `0` to always rescan every company,
+or tick **Rescan all** on the Overview scan panel to override it for a single run. Optionally a
 [The Muse](https://www.themuse.com) API key (an extra lead source) and a remote **feed URL + key**
 (the optional hosted shared feed). All secret keys are **write-only**: they're stored but never sent
 back to the browser, so you'll see a "key is set" placeholder rather than the value. See the
