@@ -6,7 +6,7 @@
 Scanning discovers open roles and ranks them with a **free offline scorer** — it never calls Claude
 and costs nothing. Deep-scoring is a separate, opt-in step that spends your Anthropic budget to
 score the best of those matches with Claude (and add a rationale). You can run both from the
-dashboard (the **Overview** tab) or the CLI (`scan` and `score`). If you never deep-score, you stay
+dashboard (the **Home** tab) or the CLI (`scan` and `score`). If you never deep-score, you stay
 entirely on the free scorer.
 
 **What's the difference between Claude scoring and the free scorer?**
@@ -16,7 +16,7 @@ call ever fails, it falls back to the free scorer automatically and notes it; sc
 search.
 
 **How do I run Claude scoring?**
-The easiest way is the dashboard: after a scan, open the **Overview** tab and use the **3 ·
+The easiest way is the dashboard: after a scan, open the **Home** tab and use the **3 ·
 Deep-score with Claude** panel — click **Preview** to see the estimated cost, then **Deep-score**.
 You'll get a live progress bar, and can set a **Limit** or toggle **Remote only** / **Re-score
 already-scored**.
@@ -55,7 +55,7 @@ re-score after a fresh scan only pays for genuinely new roles. Use **Preview** i
 **Does every scan re-check every company?**
 No. By default a scan is *incremental* — it skips directory companies checked within the freshness
 window (24 hours by default) and re-visits only the rest, so routine scans stay fast. Companies you
-track yourself are always checked. To force a full re-visit, tick **Rescan all** on the Overview scan
+track yourself are always checked. To force a full re-visit, tick **Rescan all** on the Home scan
 panel, run `scan --all`, or set **Scan freshness (hours)** to `0` in Settings. (Skipping a fresh
 company never expires its roles — only a full scan reconciles the directory and ages out closed
 roles.)
@@ -66,7 +66,7 @@ roles.)
 It closed and was marked expired. In the dashboard's **Matches** tab, turn on **Show expired** to
 find it.
 
-**What does "no longer listed" mean on the Overview?**
+**What does "no longer listed" mean on the Home tab?**
 The company left the public directory (or you stopped tracking it). Roles already found stay until
 they close on their own.
 

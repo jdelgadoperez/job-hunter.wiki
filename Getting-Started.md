@@ -51,14 +51,14 @@ results all from there. Start it with:
 npm run cli -- serve
 ```
 
-<!-- SCREENSHOT: the dashboard Overview tab -->
+<!-- SCREENSHOT: the dashboard Home tab -->
 
-Open the address it prints (usually <http://localhost:4317>). Prefer the terminal? Every step below
+Open the address it prints (usually <http://localhost:48373>). Prefer the terminal? Every step below
 has a CLI equivalent, noted as you go.
 
 ## 4. Run your first search
 
-On the **Overview** tab, click **Scan now**. It reads the company directory, fetches each company's
+On the **Home** tab, click **Scan now**. It reads the company directory, fetches each company's
 open roles, and ranks them against your resume with the **free offline scorer** — costing nothing and
 needing no API key. You'll see a live progress bar as it works; a company that fails to load is
 skipped with a warning, and the search still finishes.
@@ -71,7 +71,7 @@ changes the window.)*
 
 ## 5. (Optional) Deep-score the best matches with Claude
 
-If you added an Anthropic API key, the **3 · Deep-score with Claude** panel on the Overview tab has
+If you added an Anthropic API key, the **3 · Deep-score with Claude** panel on the Home tab has
 Claude score the strongest matches and write a short rationale for each — the only step that spends
 API budget. Click **Preview** to see the estimated cost first, then **Deep-score**. Skip it and you
 stay on the free scorer.
@@ -90,3 +90,4 @@ Filter, save, or dismiss them as you go.
 
 - Your list empty or shorter than expected? → [[Understanding Your Matches|Understanding-Your-Matches]]
 - Want a tour of the dashboard? → [[Using the Dashboard|Using-the-Dashboard]]
+- Want the dashboard always available without a terminal open? → [keep it running at login](Using-the-Dashboard#keep-the-dashboard-always-running)

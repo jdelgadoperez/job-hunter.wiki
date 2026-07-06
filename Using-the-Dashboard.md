@@ -4,13 +4,13 @@ The dashboard is the main way to use job-hunter — you can do everything here w
 terminal: upload your resume, run scans, deep-score with Claude, and browse your ranked matches.
 
 Start it with `npm run cli -- serve` and open the address it prints (usually
-<http://localhost:4317>). It has five tabs — **Overview, Matches, Skills, Companies, Settings** — and
+<http://localhost:48373>). It has five tabs — **Home, Matches, Skills, Companies, Settings** — and
 a light/dark theme toggle in the header. When a newer version is available, a banner appears telling
 you to run `./update.sh`.
 
-## Overview
+## Home
 
-<!-- SCREENSHOT: the Overview tab -->
+<!-- SCREENSHOT: the Home tab -->
 
 Your at-a-glance home. From here you can:
 
@@ -40,13 +40,19 @@ The server also **auto-refreshes** on a schedule (every 6 hours by default; tune
 <!-- SCREENSHOT: the Matches tab -->
 
 Your ranked roles, best-first, each with its score, matched and missing skills, and — once you've
-[deep-scored](FAQ#scoring) them (from the Overview panel or the CLI) — a Claude rationale. A count
-at the top shows how many matches the current filters surface.
+[deep-scored](FAQ#scoring) them (from the Home tab's deep-score panel or the CLI) — a Claude rationale. A count
+at the top shows how many matches the current filters surface. Each role also has quick research
+links (company website, Glassdoor, LinkedIn, Crunchbase) and a **Remote** badge where detected.
 
+- **Search box** — filter by title, company, or location (press Enter or click away to apply).
 - **Minimum-score slider** filters the list (defaults to 50).
-- **Save** or **dismiss** any match. Dismissed matches hide by default.
+- **Remote only** and a **Country** dropdown narrow the list further; the country filter also keeps
+  roles whose location couldn't be determined.
+- **Save**, **Mark applied**, or **dismiss** any match. Dismissed matches hide by default.
 - Toggles let you **Show expired** (roles that have since closed, dimmed with an "expired" badge —
   handy for finding one you already applied to) and **Show dismissed**.
+- An **Applied (N)** view collects everything you've marked applied, including roles that have since
+  expired.
 
 Why roles expire is explained in the
 [re-scan reference](https://github.com/jdelgadoperez/job-hunter/blob/main/docs/re-scan-behavior.md).
@@ -68,9 +74,13 @@ Two panels:
 <!-- SCREENSHOT: the Companies tab -->
 
 The companies you track yourself, scanned alongside the public directory and the free remote-job
-feeds. Add one by its careers-page URL, or remove one you're no longer interested in. A separate
-**Review manually** list surfaces directory companies on hosts the tool won't auto-scan
-(LinkedIn/Indeed), with links so you can check them by hand.
+feeds. Add one by its careers-page URL, or remove one you're no longer interested in (removal asks
+you to confirm). A separate **Review manually** list surfaces directory companies on hosts the tool
+won't auto-scan (LinkedIn/Indeed), with links so you can check them by hand.
+
+A **Needs attention** panel appears when some companies have failed to load on several consecutive
+scans — it shows the error and failure count, with a **Rescan** button that retries just those
+companies in the background.
 
 ## Settings
 
@@ -79,8 +89,33 @@ feeds. Add one by its careers-page URL, or remove one you're no longer intereste
 Your scoring setup — your **Anthropic API key** and **scorer model** (defaults to `claude-sonnet-5`;
 leave the model blank to use the default). **Scan freshness (hours)** sets how long a company stays
 "fresh" before a normal scan re-visits it (default 24); set it to `0` to always rescan every company,
-or tick **Rescan all** on the Overview scan panel to override it for a single run. Optionally a
+or tick **Rescan all** on the Home scan panel to override it for a single run. Optionally a
 [The Muse](https://www.themuse.com) API key (an extra lead source) and a remote **feed URL + key**
 (the optional hosted shared feed). All secret keys are **write-only**: they're stored but never sent
 back to the browser, so you'll see a "key is set" placeholder rather than the value. See the
 [FAQ](FAQ#scoring) for what the scoring settings change.
+
+## Keep the dashboard always running
+
+By default `serve` runs in your terminal and stops when you close it. To have the dashboard start
+automatically at every login and keep running in the background — no terminal needed — install it as
+a per-user background service (no admin rights required). The same command works on macOS and
+Windows:
+
+```bash
+job-hunter service install
+```
+
+The dashboard stays available at <http://localhost:48373> after every login. Manage it with:
+
+| Command | What it does |
+| --- | --- |
+| `job-hunter service install` | Start at login, from now on (and start it now) |
+| `job-hunter service start` / `stop` | Start or stop it now |
+| `job-hunter service status` | Is it running? (also shows recent log lines) |
+| `job-hunter service uninstall` | Stop starting it at login |
+
+Under the hood this uses a launchd LaunchAgent on macOS and a Task Scheduler task on Windows, and
+logs to `dashboard.log` in your data folder (`~/.job-hunter/logs/` on macOS/Linux,
+`%APPDATA%\job-hunter\logs\` on Windows). Running `./update.sh` (or `./update.ps1`) restarts the
+service automatically, so updates go live with no extra steps.
