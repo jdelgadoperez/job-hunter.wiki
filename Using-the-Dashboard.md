@@ -90,7 +90,7 @@ Your scoring setup — your **Anthropic API key** and **scorer model** (defaults
 leave the model blank to use the default). **Scan freshness (hours)** sets how long a company stays
 "fresh" before a normal scan re-visits it (default 24); set it to `0` to always rescan every company,
 or tick **Rescan all** on the Home scan panel to override it for a single run. Optionally a
-[The Muse](https://www.themuse.com) API key (an extra lead source) and a remote **feed URL + key**
+[The Muse](https://www.themuse.com/developers/api/v2) API key (an extra lead source) and a remote **feed URL + key**
 (the optional hosted shared feed). All secret keys are **write-only**: they're stored but never sent
 back to the browser, so you'll see a "key is set" placeholder rather than the value. See the
 [FAQ](FAQ#scoring) for what the scoring settings change.

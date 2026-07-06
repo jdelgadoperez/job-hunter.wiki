@@ -27,7 +27,7 @@ The `ANTHROPIC_API_KEY` environment variable is honored as a fallback if the set
 
 | Setting | What it does | Default |
 | --- | --- | --- |
-| **The Muse API key** | Adds [The Muse](https://www.themuse.com) as an extra source of job leads. | unset |
+| **The Muse API key** | Adds [The Muse](https://www.themuse.com/developers/api/v2) as an extra source of job leads (register an app on their developer site to get a key). | unset |
 | **Feed URL + key** | Connects to an optional hosted shared feed (an experimental sourcing backend that runs the crawl once for everyone). Your resume and scores still never leave your machine — only public posting data is exchanged. | unset |
 
 ## Related
