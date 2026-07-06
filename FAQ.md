@@ -28,19 +28,20 @@ npm run cli -- score --dry-run     # preview the plan + estimated cost, no spend
 npm run cli -- score --limit 50    # deep-score up to 50 postings not yet scored
 ```
 
-Either way, scoring ranks postings by their free heuristic score, skips postings it already scored
+Either way, scoring ranks postings by their free offline score, skips postings it already scored
 (unless you re-score), then caps the remainder at your limit and batch-triages + deep-scores the
-survivors — so raising the limit always scores more new postings, never fewer, and re-running works
-down a large backlog. It aborts cleanly if it hits your provider usage limit.
+survivors — so raising the limit adds more postings to the run, and re-running works down a large
+backlog. It aborts cleanly if it hits your provider usage limit.
 
 **How do I add or change my API key / model?**
-Re-run `npm run setup`, or set these in your local settings:
+The easiest way is the dashboard's **Settings** tab (see [[Settings]] for what each option does). You
+can also re-run `npm run setup`, or set these directly in your local settings:
 
 | Setting | Meaning | Default |
 |---|---|---|
-| `anthropicApiKey` | Anthropic API key for LLM scoring | unset → heuristic scoring |
+| `anthropicApiKey` | Anthropic API key for Claude scoring | unset → free offline scorer |
 | `scorerModel` | Model used for deep-scoring | `claude-sonnet-5` |
-| `scorerProvider` | LLM provider | `anthropic` |
+| `scorerProvider` | Scoring provider | `anthropic` |
 | `scanFreshnessHours` | Hours a company stays fresh before a normal scan re-visits it (`0` = always rescan) | `24` |
 
 The `ANTHROPIC_API_KEY` environment variable is honored as a fallback if the setting isn't stored.
@@ -90,7 +91,7 @@ job listings.
 
 Everything runs on your machine. Your resume and matches live in a single file on your computer. The
 only things that leave your machine are the public job pages the tool reads and — *only if you turn
-on LLM scoring* — the role text and your profile sent to Anthropic's API. The tool deliberately
+on Claude scoring* — the role text and your profile sent to Anthropic's API. The tool deliberately
 does **not** read sites like LinkedIn or Indeed.
 
 **Where is my data stored?**
@@ -106,8 +107,8 @@ Set `JOB_HUNTER_HOME` to move it. Delete the file to start completely fresh.
 - **A company page won't load / Chromium error** — install the browser the tool uses:
   `npx playwright install chromium chromium-headless-shell`. A single company failing is just a
   warning and doesn't stop the search.
-- **Scores look shallow and there's no rationale** — you're on heuristic scoring; add an Anthropic API
-  key (re-run setup) for semantic scoring with rationales.
+- **Scores look shallow and there's no rationale** — you're on the free offline scorer; add an
+  Anthropic API key (re-run setup) for Claude scoring with rationales.
 - **Start over completely** — delete the database file above and re-run setup.
 
 ---

@@ -1,7 +1,9 @@
 ### User Guide
 
-- [[Home]]
-- [[Getting Started|Getting-Started]]
-- [[Understanding Your Matches|Understanding-Your-Matches]]
-- [[Using the Dashboard|Using-the-Dashboard]]
-- [[FAQ]]
+- [[Home]] — what job-hunter is, and where to start
+- [[Getting Started|Getting-Started]] — install and run your first search
+- [[Understanding Your Matches|Understanding-Your-Matches]] — what the scores mean
+- [[Using the Dashboard|Using-the-Dashboard]] — a tour of each screen
+- [[CLI Reference|CLI-Reference]] — every command and flag
+- [[Settings|Settings]] — what each setting does
+- [[FAQ]] — costs, privacy, and fixes for common problems

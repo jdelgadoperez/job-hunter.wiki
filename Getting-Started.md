@@ -81,10 +81,26 @@ See the [FAQ](FAQ#scoring) for how scoring works and what it costs.
 
 ## 6. See your matches
 
-Open the **Matches** tab — your ranked roles, best-first, defaulting to matches scoring 50 or higher.
-Filter, save, or dismiss them as you go.
+Open the **Matches** tab — your ranked roles, best-first. By default it shows only matches scoring
+**50 or higher**, so if your first search looks short, that's the filter, not a lack of roles: drag
+the **Minimum-score** slider down to see more. Filter, save, or dismiss them as you go.
 
-*(CLI equivalent: `npm run cli -- list`.)*
+*(CLI equivalent: `npm run cli -- list`; add `--min-score 0` to show every match.)*
+
+## 7. (Optional) Track your own companies
+
+Want a company that isn't in the public directory? Add it and it'll be scanned alongside everything
+else — and unlike directory companies, tracked ones are **always** checked on every scan. The easiest
+way is the dashboard's **Companies** tab (add by careers-page URL), but you can also do it from the
+terminal:
+
+```bash
+npm run cli -- track add https://boards.greenhouse.io/acme --name "Acme"
+npm run cli -- track list
+npm run cli -- track remove https://boards.greenhouse.io/acme
+```
+
+See the [FAQ](FAQ#tracking-your-own-companies) for which careers pages are supported.
 
 ## What's next
 
