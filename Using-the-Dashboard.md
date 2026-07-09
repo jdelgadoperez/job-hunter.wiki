@@ -47,12 +47,17 @@ links (company website, Glassdoor, LinkedIn, Crunchbase) and a **Remote** badge 
 - **Search box** — filter by title, company, or location (press Enter or click away to apply).
 - **Minimum-score slider** filters the list (defaults to 50).
 - **Remote only** and a **Country** dropdown narrow the list further; the country filter also keeps
-  roles whose location couldn't be determined.
+  roles whose location couldn't be determined (badged "Unknown location" on each role), and the count
+  at the top notes how many of the shown matches fall into that bucket.
 - **Save**, **Mark applied**, or **dismiss** any match. Dismissed matches hide by default.
 - Toggles let you **Show expired** (roles that have since closed, dimmed with an "expired" badge —
   handy for finding one you already applied to) and **Show dismissed**.
 - An **Applied (N)** view collects everything you've marked applied, including roles that have since
   expired.
+- A **Clear filters** button appears once any filter is active, resetting search, score, remote,
+  country, and the show-toggles back to their defaults in one click.
+- Results load 50 at a time with a **Show more** button beneath the list, so a broad filter
+  combination on a large database stays responsive instead of rendering everything at once.
 
 Why roles expire is explained in the
 [re-scan reference](https://github.com/jdelgadoperez/job-hunter/blob/main/docs/re-scan-behavior.md).
