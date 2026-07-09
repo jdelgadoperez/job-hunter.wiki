@@ -49,7 +49,9 @@ links (company website, Glassdoor, LinkedIn, Crunchbase) and a **Remote** badge 
 - **Remote only** and a **Country** dropdown narrow the list further; the country filter also keeps
   roles whose location couldn't be determined (badged "Unknown location" on each role), and the count
   at the top notes how many of the shown matches fall into that bucket.
-- **Save**, **Mark applied**, or **dismiss** any match. Dismissed matches hide by default.
+- **Save**, **Mark applied**, or **dismiss** any match. Dismissed matches hide by default. Saved
+  and applied are mutually exclusive (one action per role, not both at once), so marking a
+  **saved** role **applied** asks you to confirm first rather than silently dropping the save.
 - Toggles let you **Show expired** (roles that have since closed, dimmed with an "expired" badge —
   handy for finding one you already applied to) and **Show dismissed**.
 - An **Applied (N)** view collects everything you've marked applied, including roles that have since
