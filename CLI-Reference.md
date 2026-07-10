@@ -31,7 +31,7 @@ expires roles that have gone offline. Incremental by default (skips companies sc
 
 | Option | Meaning |
 | --- | --- |
-| `--all` | Rescan every company, ignoring the freshness window. |
+| `-a`, `--all` | Rescan every company, ignoring the freshness window. |
 | `--freshness-hours N` | Skip companies scanned within the last N hours (default: the `scanFreshnessHours` setting). |
 | `--retry-failed` | Rescan only companies on the "needs attention" list (repeated fetch failures). |
 
@@ -49,7 +49,7 @@ survivors. Preview the plan and cost with `--dry-run` before spending anything.
 | Option | Meaning |
 | --- | --- |
 | `--dry-run` | Print the plan + estimated cost and exit without spending. |
-| `--limit N` | Deep-score at most N postings (default 100). |
+| `-l`, `--limit N` | Deep-score at most N postings (default 100). |
 | `--min-heuristic N` | Only consider postings scoring at least N on the free scorer (default 30). |
 | `--remote` / `--no-remote` | Override the saved remote-only filter for this run. |
 | `--rescore` | Re-score postings already Claude-scored in a prior run. |
@@ -82,7 +82,7 @@ Starts the local web dashboard — the recommended way to use the tool.
 
 | Option | Meaning |
 | --- | --- |
-| `--port N` | Port to listen on (default 48373). |
+| `-p`, `--port N` | Port to listen on (default 48373). |
 | `--no-open` | Don't open a browser window automatically. |
 | `--refresh-hours N` | Re-scan every N hours in the background (default 6, `0` disables). |
 
@@ -133,7 +133,7 @@ every scan.
 
 | Subcommand | What it does |
 | --- | --- |
-| `track add <url> [--name <name>]` | Track a company by its careers-page URL. |
+| `track add <url> [-n, --name <name>]` | Track a company by its careers-page URL. |
 | `track list` | List tracked companies. |
 | `track remove <url>` | Stop tracking a company. |
 

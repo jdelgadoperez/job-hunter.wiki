@@ -109,6 +109,9 @@ Set `JOB_HUNTER_HOME` to move it. Delete the file to start completely fresh.
   warning and doesn't stop the search.
 - **Scores look shallow and there's no rationale** — you're on the free offline scorer; add an
   Anthropic API key (re-run setup) for Claude scoring with rationales.
+- **The CLI crashed with an error** — it prints a `Report this:` link. Please file it at
+  [github.com/jdelgadoperez/job-hunter/issues/new](https://github.com/jdelgadoperez/job-hunter/issues/new)
+  using the bug-report template (it asks for the command you ran, your OS, and your Node version).
 - **Start over completely** — delete the database file above and re-run setup.
 
 ---
