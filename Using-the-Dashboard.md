@@ -4,7 +4,7 @@ The dashboard is the main way to use job-hunter — you can do everything here w
 terminal: upload your resume, run scans, deep-score with Claude, and browse your ranked matches.
 
 Start it with `npm run cli -- serve` and open the address it prints (usually
-<http://localhost:48373>). It has five tabs — **Home, Matches, Skills, Companies, Settings** — and
+<http://localhost:48373>). It has six tabs — **Home, Matches, Applications, Skills, Companies, Settings** — and
 a light/dark theme toggle in the header. When a newer version is available, a banner appears telling
 you to run `./update.sh`.
 
@@ -14,22 +14,24 @@ you to run `./update.sh`.
 
 Your at-a-glance home. From here you can:
 
-- **Upload your resume** — drop in a `.pdf`/`.docx`/`.md`/`.txt` file to (re)build your skill profile.
-- **Run a scan** — the **Scan now** button kicks off a search. By default it's **incremental** — it
+- **Upload your resume** — in **Your profile**, drop in a `.pdf`/`.docx`/`.md`/`.txt` file to
+  (re)build your skill profile. It also suggests role keywords from your job titles, which you can
+  add on the Skills tab.
+- **Run a scan** — in **Scan for jobs**, the **Scan now** button kicks off a search. By default it's **incremental** — it
   skips companies checked recently (within the freshness window) and re-visits only the rest, so
   routine scans stay quick; companies you track yourself are always checked. Tick **Rescan all** beside
   the button to re-visit every company now. It runs as a **background job** with live status (a
   progress bar, an elapsed-seconds counter, and a rolling log of the companies being visited), so you
   can switch tabs or close the page and it keeps going. When it finishes you'll see the result plus any
   warning count.
-- **Deep-score with Claude** — the **3 · Deep-score with Claude** panel scores the best matches with
+- **Deep-score with Claude** — the **Deep-score with Claude** panel scores the best matches with
   Claude for sharper relevance (it reads the full job description against your resume). Click
   **Preview** first to see the estimated cost, then **Deep-score** to run it — with the same live
   progress bar and rolling log as a scan. A **Limit** sets how many postings to score this run
   (highest matches first; already-scored ones are skipped, so re-run to work down a large backlog),
   and toggles let you score **Remote only** or **Re-score already-scored** postings. Needs an
   Anthropic API key (add one in Settings); without it this panel is disabled.
-- **See what changed** — the latest search's directory delta: companies that are **new** to the
+- **See what changed** — **Last scan** shows the latest search's directory delta: companies that are **new** to the
   directory and ones that are **no longer listed**.
 
 The server also **auto-refreshes** on a schedule (every 6 hours by default; tune with
@@ -64,15 +66,36 @@ links (company website, Glassdoor, LinkedIn, Crunchbase) and a **Remote** badge 
 Why roles expire is explained in the
 [re-scan reference](https://github.com/jdelgadoperez/job-hunter/blob/main/docs/re-scan-behavior.md).
 
+## Applications
+
+<!-- SCREENSHOT: the Applications tab -->
+
+The roles you've applied to. Marking a match applied puts it here automatically, and **Add an
+application** covers roles you found elsewhere.
+
+- Change an application's **status** from its dropdown, or **filter by status** at the top.
+- **Search** across company, role, and notes.
+- **Expand a row** to see its dated note history, add a note, and see its **documents**: open a
+  markdown note to read it rendered, edit it, or create a new one; other files (PDFs, images) open
+  in a new tab.
+- **Archive** closed applications (rejected, ghosted, withdrawn) to keep the list short.
+
+See [[Tracking Applications|Tracking-Applications]] for statuses, documents, and importing from the
+old `jt` tracker.
+
 ## Skills
 
 <!-- SCREENSHOT: the Skills tab -->
 
-Two panels:
+Three panels:
 
 - **Your skills** — the skills pulled from your resume, which every score is based on. Add ones the
   parser missed and remove any that are wrong; better skills mean better matches. Worth a look after
   your first search.
+- **Role keywords** — title words that describe the roles you want (for example "platform",
+  "backend", "staff"). A role whose title contains one scores higher. After a resume upload, words
+  from your job titles are offered as suggestions; click one to add it. See
+  [[Understanding Your Matches|Understanding-Your-Matches#how-the-offline-score-works]].
 - **Skill dictionary** — the full vocabulary the resume parser recognizes (a broad ~340-term default
   ships out of the box). Search it, add new terms, or remove ones you don't want recognized.
 
@@ -81,20 +104,26 @@ Two panels:
 <!-- SCREENSHOT: the Companies tab -->
 
 The companies you track yourself, scanned alongside the public directory and the free remote-job
-feeds. Add one by its careers-page URL, or remove one you're no longer interested in (removal asks
-you to confirm). A separate **Review manually** list surfaces directory companies on hosts the tool
+feeds. Add one by its careers-page URL in **Track a company**, or remove one you're no longer
+interested in (removal asks you to confirm). A separate **Review manually** list surfaces directory companies on hosts the tool
 won't auto-scan (LinkedIn/Indeed), with links so you can check them by hand.
 
 A **Needs attention** panel appears when some companies have failed to load on several consecutive
 scans — it shows the error and failure count, with a **Rescan** button that retries just those
 companies in the background.
 
+**All companies** lists every company a scan covers (the directory plus your tracked list): how each
+one is scanned (Greenhouse, Lever, Ashby, Workday, a rendered web page, or not scanned), its open
+roles, when it was last checked, and whether it's failing. Search it, or filter to tracked, failing,
+or not-scanned companies.
+
 ## Settings
 
 <!-- SCREENSHOT: the Settings tab -->
 
-Your scoring setup — your **Anthropic API key** and **scorer model** (defaults to `claude-sonnet-5`;
-leave the model blank to use the default). **Scan freshness (hours)** sets how long a company stays
+Your scoring setup — your **Anthropic API key**, the **scorer model** (pick Claude Sonnet 5.5, Haiku
+5.5 or Opus 5.5 from the list, or choose "Other model…" and type any model ID), and your **home
+country**. **Scan freshness (hours)** sets how long a company stays
 "fresh" before a normal scan re-visits it (default 24); set it to `0` to always rescan every company,
 or tick **Rescan all** on the Home scan panel to override it for a single run. Optionally a
 [The Muse](https://www.themuse.com/developers/api/v2) API key (an extra lead source) and a remote **feed URL + key**
@@ -118,7 +147,7 @@ The dashboard stays available at <http://localhost:48373> after every login. Man
 | Command | What it does |
 | --- | --- |
 | `job-hunter service install` | Start at login, from now on (and start it now) |
-| `job-hunter service start` / `stop` | Start or stop it now |
+| `job-hunter service start` / `stop` / `restart` | Start, stop, or restart it now |
 | `job-hunter service status` | Is it running? (also shows recent log lines) |
 | `job-hunter service uninstall` | Stop starting it at login |
 

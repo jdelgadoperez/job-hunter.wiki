@@ -19,12 +19,13 @@ Once you have Node.js, run the one-step installer from the repo folder:
 
 **Windows 11+ (PowerShell):**
 ```powershell
-./install.ps1
+powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
 The installer runs `npm install`, downloads the browser the tool uses to read company career pages
-(Chromium), builds the web dashboard, and seeds the skill dictionary. It is safe to run more than
-once.
+(Chromium), builds the web dashboard, and seeds the skill dictionary. It also offers to add a
+`job-hunter` command to your PATH, so you can type `job-hunter <command>` instead of
+`npm run cli -- <command>`. It is safe to run more than once.
 
 ## 2. Add your resume
 
@@ -36,7 +37,12 @@ npm run cli -- profile ./resume.pdf
 ```
 
 Your resume can be a `.pdf`, `.docx`, `.md`, or `.txt` file. This extracts your skills and stores
-them locally — your file never leaves your machine.
+them locally — your file never leaves your machine. You can also upload it from the dashboard's
+**Home** tab.
+
+Then add a few **role keywords** on the dashboard's **Skills** tab: title words like "platform",
+"backend" or "staff". They make up 40% of the free score, and after a resume upload the tab suggests
+some from your job titles.
 
 Setup also asks whether to add an Anthropic API key. With a key, your matches are scored by Claude
 for a much better fit; without one, a free offline scorer is used. You can add a key later — see the
@@ -71,7 +77,7 @@ changes the window.)*
 
 ## 5. (Optional) Deep-score the best matches with Claude
 
-If you added an Anthropic API key, the **3 · Deep-score with Claude** panel on the Home tab has
+If you added an Anthropic API key, the **Deep-score with Claude** panel on the Home tab has
 Claude score the strongest matches and write a short rationale for each — the only step that spends
 API budget. Click **Preview** to see the estimated cost first, then **Deep-score**. Skip it and you
 stay on the free scorer.
@@ -106,4 +112,5 @@ See the [FAQ](FAQ#tracking-your-own-companies) for which careers pages are suppo
 
 - Your list empty or shorter than expected? → [[Understanding Your Matches|Understanding-Your-Matches]]
 - Want a tour of the dashboard? → [[Using the Dashboard|Using-the-Dashboard]]
+- Applied somewhere? → [[Tracking Applications|Tracking-Applications]]
 - Want the dashboard always available without a terminal open? → [keep it running at login](Using-the-Dashboard#keep-the-dashboard-always-running)

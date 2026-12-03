@@ -16,8 +16,8 @@ call ever fails, it falls back to the free scorer automatically and notes it; sc
 search.
 
 **How do I run Claude scoring?**
-The easiest way is the dashboard: after a scan, open the **Home** tab and use the **3 ·
-Deep-score with Claude** panel — click **Preview** to see the estimated cost, then **Deep-score**.
+The easiest way is the dashboard: after a scan, open the **Home** tab and use the **Deep-score
+with Claude** panel — click **Preview** to see the estimated cost, then **Deep-score**.
 You'll get a live progress bar, and can set a **Limit** or toggle **Remote only** / **Re-score
 already-scored**.
 
@@ -28,10 +28,11 @@ npm run cli -- score --dry-run     # preview the plan + estimated cost, no spend
 npm run cli -- score --limit 50    # deep-score up to 50 postings not yet scored
 ```
 
-Either way, scoring ranks postings by their free offline score, skips postings it already scored
-(unless you re-score), then caps the remainder at your limit and batch-triages + deep-scores the
-survivors — so raising the limit adds more postings to the run, and re-running works down a large
-backlog. It aborts cleanly if it hits your provider usage limit.
+Either way, scoring ranks postings by their free offline score and skips ones it already scored
+(unless you re-score). Claude first triages the titles in cheap batches and drops ones that clearly
+don't fit you; those are remembered, so later runs don't pay to triage them again. It then
+deep-scores the survivors, up to your limit. Raising the limit adds more postings to the run, and
+re-running works down a large backlog. It stops cleanly if it hits your provider's usage limit.
 
 **How do I add or change my API key / model?**
 The easiest way is the dashboard's **Settings** tab (see [[Settings]] for what each option does). You
@@ -40,7 +41,7 @@ can also re-run `npm run setup`, or set these directly in your local settings:
 | Setting | Meaning | Default |
 |---|---|---|
 | `anthropicApiKey` | Anthropic API key for Claude scoring | unset → free offline scorer |
-| `scorerModel` | Model used for deep-scoring | `claude-sonnet-5` |
+| `scorerModel` | Model used for deep-scoring | `claude-sonnet-5-5` |
 | `scorerProvider` | Scoring provider | `anthropic` |
 | `scanFreshnessHours` | Hours a company stays fresh before a normal scan re-visits it (`0` = always rescan) | `24` |
 
@@ -99,7 +100,11 @@ does **not** read sites like LinkedIn or Indeed.
 - macOS / Linux: `~/.job-hunter/jobhunter.db`
 - Windows: `%APPDATA%\job-hunter\jobhunter.db`
 
-Set `JOB_HUNTER_HOME` to move it. Delete the file to start completely fresh.
+Application documents that aren't notes (PDFs, images) are kept in a `docs/` folder next to it, and
+each scan writes a run log to `logs/` there (the 5 most recent are kept). Back up the database and
+`docs/` together.
+
+Set `JOB_HUNTER_HOME` to move it all. Delete the database file to start completely fresh.
 
 ## Common problems
 
@@ -116,4 +121,4 @@ Set `JOB_HUNTER_HOME` to move it. Delete the file to start completely fresh.
 
 ---
 
-*For developers: the [project README](https://github.com/jdelgadoperez/job-hunter/blob/main/README.md) and [re-scan behavior reference](https://github.com/jdelgadoperez/job-hunter/blob/main/docs/re-scan-behavior.md) cover internals.*
+*For developers: [CONTRIBUTING.md](https://github.com/jdelgadoperez/job-hunter/blob/main/CONTRIBUTING.md) covers the dev setup, and the [docs folder](https://github.com/jdelgadoperez/job-hunter/blob/main/docs/README.md) covers internals.*
